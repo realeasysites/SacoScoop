@@ -1,0 +1,18 @@
+{
+  "name": "saco-scoop",
+  "version": "1.0.0",
+  "description": "The Saco Scoop website: live flavor board, party requests and owner dashboard. Built by Real Easy Sites.",
+  "main": "server.js",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.10.0",
+    "express": "^4.21.2",
+    "nodemailer": "^6.10.1"
+  }
+}

@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: SacoScoop
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "20"
+      - key: NOTIFY_EMAIL
+        value: thesacoscoop@gmail.com
+      - key: ADMIN_PASSWORD
+        sync: false

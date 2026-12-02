@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Saco Scoop Dashboard</title>
+<link rel="icon" type="image/png" href="/img/badge.png">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --butter:#f6f3c8; --cream:#fffdf3; --mint:#8ccbb3; --mint-l:#d6efe5; --mint-d:#2f7a60; --pink:#e862a2; --pink-l:#fbdbe9; --pink-d:#b8336f; --ink:#2b2628; --muted:#6b6264; --line:#e7e1d6; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'Nunito', system-ui, sans-serif; background: var(--cream); color: var(--ink); font-size: 16px; }
+  h1, h2 { font-family: 'Alfa Slab One', Georgia, serif; font-weight: 400; margin: 0 0 .5em; }
+  h2 { font-size: 1.35rem; }
+  button, input, textarea, select { font: inherit; }
+  .wrap { width: min(900px, 100% - 24px); margin: 0 auto; }
+  .top { background: var(--ink); color: #fff; padding: 12px 0; position: sticky; top: 0; z-index: 10; }
+  .top .wrap { display: flex; align-items: center; gap: 12px; }
+  .top img { height: 36px; }
+  .top h1 { font-size: 1.1rem; margin: 0; color: var(--butter); white-space: nowrap; }
+  .top a, .top button { margin-left: auto; color: #fff; background: none; border: 1px solid rgba(255,255,255,.4); border-radius: 999px; padding: 6px 12px; cursor: pointer; text-decoration: none; font-size: .85rem; white-space: nowrap; }
+  .top a + button { margin-left: 0; }
+  .tabs { display: flex; gap: 6px; overflow-x: auto; padding: 12px 0; position: sticky; top: 60px; background: var(--cream); z-index: 9; }
+  .tab { flex: 0 0 auto; border: 2px solid var(--ink); background: #fff; border-radius: 999px; padding: 8px 14px; font-weight: 800; cursor: pointer; }
+  .tab.on { background: var(--ink); color: var(--butter); }
+  .tab .count { background: var(--pink); color: #fff; border-radius: 999px; padding: 0 7px; margin-left: 4px; font-size: .8rem; }
+  .panel { display: none; padding-bottom: 60px; }
+  .panel.on { display: block; }
+  .card { background: #fff; border: 2px solid var(--ink); border-radius: 16px; padding: 18px; margin-bottom: 16px; }
+  label { display: grid; gap: 4px; font-weight: 800; font-size: .88rem; margin-bottom: 10px; }
+  input[type=text], input[type=password], input[type=url], textarea, select { padding: 10px 12px; border: 2px solid var(--ink); border-radius: 10px; background: #fff; width: 100%; }
+  .btn { border: 2px solid var(--ink); border-radius: 999px; padding: 9px 18px; font-weight: 800; cursor: pointer; background: #fff; color: var(--ink); text-decoration: none; display: inline-block; }
+  .btn.pink { background: var(--pink); color: #fff; }
+  .btn.mint { background: var(--mint); }
+  .btn.sm { padding: 5px 12px; font-size: .85rem; }
+  .btn.danger { color: var(--pink-d); border-color: var(--pink-d); }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .muted { color: var(--muted); font-size: .9rem; }
+  .toast { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 999px; font-weight: 800; opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 30; }
+  .toast.show { opacity: 1; }
+  /* switch */
+  .switch { position: relative; width: 58px; height: 32px; flex: 0 0 auto; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .switch span { position: absolute; inset: 0; background: #ccc; border-radius: 999px; border: 2px solid var(--ink); cursor: pointer; transition: .15s; }
+  .switch span::before { content: ''; position: absolute; width: 22px; height: 22px; left: 3px; top: 3px; background: #fff; border-radius: 50%; border: 2px solid var(--ink); transition: .15s; }
+  .switch input:checked + span { background: var(--mint-d); }
+  .switch input:checked + span::before { transform: translateX(25px); }
+  /* big closed toggle */
+  .bigtoggle { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 16px; border-radius: 14px; background: var(--mint-l); border: 2px solid var(--ink); margin-bottom: 14px; }
+  .bigtoggle.closed { background: var(--pink-l); }
+  .bigtoggle strong { font-size: 1.15rem; }
+  /* flavors */
+  .flv { display: flex; align-items: center; gap: 10px; padding: 10px 6px; border-bottom: 1px solid var(--line); }
+  .flv:last-child { border-bottom: 0; }
+  .flv .sw { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--ink); flex: 0 0 auto; }
+  .flv .nm { flex: 1; min-width: 0; cursor: pointer; }
+  .flv .nm b { display: block; line-height: 1.2; }
+  .flv .nm small { color: var(--muted); }
+  .flv.out .nm b { text-decoration: line-through; color: var(--muted); }
+  .flv .arrows { display: flex; flex-direction: column; gap: 2px; }
+  .flv .arrows button { border: 1px solid var(--line); background: #fff; border-radius: 6px; width: 30px; height: 22px; cursor: pointer; font-size: .7rem; line-height: 1; }
+  .edit { background: var(--cream); border: 2px dashed var(--ink); border-radius: 12px; padding: 12px; margin: 6px 0 10px; }
+  .tagpick { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 10px; font-weight: 700; }
+  .tagpick label { display: flex; gap: 6px; align-items: center; margin: 0; font-size: .95rem; }
+  .colorpick { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .colorpick button { width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--ink); cursor: pointer; }
+  .colorpick button.on { outline: 3px solid var(--pink); outline-offset: 2px; }
+  .grp { font-weight: 800; text-transform: uppercase; font-size: .75rem; letter-spacing: .1em; color: var(--mint-d); margin: 16px 0 4px; }
+  /* requests */
+  .req { border-left: 6px solid var(--mint); }
+  .req.new { border-left-color: var(--pink); }
+  .req h3 { margin: 0 0 4px; font-size: 1.05rem; }
+  .req dl { display: grid; grid-template-columns: 110px 1fr; gap: 4px 10px; margin: 10px 0; font-size: .95rem; }
+  .req dt { font-weight: 800; color: var(--muted); }
+  .req dd { margin: 0; white-space: pre-wrap; word-break: break-word; }
+  .badge { font-size: .72rem; font-weight: 800; text-transform: uppercase; padding: 2px 8px; border-radius: 6px; background: var(--butter); }
+  .stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+  .stat { background: #fff; border: 2px solid var(--ink); border-radius: 14px; padding: 14px; }
+  .stat b { font-family: 'Alfa Slab One', serif; font-weight: 400; font-size: 1.9rem; display: block; color: var(--pink-d); }
+  .bars { display: flex; align-items: flex-end; gap: 3px; height: 120px; margin-top: 10px; }
+  .bars i { flex: 1; background: var(--mint); border-radius: 3px 3px 0 0; min-height: 2px; }
+  .login { max-width: 380px; margin: 12vh auto; text-align: center; }
+  .login img { width: 180px; margin: 0 auto 16px; display: block; }
+  .err { color: var(--pink-d); font-weight: 800; min-height: 1.2em; }
+  .sub { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); word-break: break-all; }
+  @media (max-width: 560px) { .req dl { grid-template-columns: 1fr; } .req dt { margin-top: 4px; } }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  'use strict';
+  var app = document.getElementById('app');
+  var state = null;
+  var tab = (location.hash || '#today').slice(1);
+  var reqFilter = 'all';
+  var editing = null;
+
+  var COLORS = ['#fbf3dc','#f3ead6','#f6e7b0','#f6dc5a','#f2b04a','#e0b878','#d8b07c','#c98d52','#b48a63','#8a5a3c','#5d3a28','#f4a3b0','#f6c2c4','#f39ac4','#e0516e','#9b4a8a','#8e86c4','#6fb6e8','#9fd3f2','#a8dcc2','#4f6f52','#f58c8c','#f7a64f','#e8e4dc'];
+  var TAGS = { gf: 'Gluten free', nuts: 'Contains nuts', df: 'Dairy free / vegan' };
+  var TYPES = { party: 'Birthday party', vendor: 'Makers market', sponsor: 'Flavor sponsor', message: 'Message' };
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function toast(t) { var el = document.getElementById('toast'); el.textContent = t; el.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(function () { el.classList.remove('show'); }, 1800); }
+  function api(method, url, body) {
+    return fetch(url, { method: method, headers: { 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined, credentials: 'same-origin' })
+      .then(function (r) {
+        if (r.status === 401) { state = null; renderLogin(); throw new Error('Signed out'); }
+        return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || 'Error'); return j; });
+      });
+  }
+  function load() { return api('GET', '/api/admin/data').then(function (d) { state = d; render(); }); }
+
+  function renderLogin(msg) {
+    app.innerHTML = '<form class="login card" id="login"><img src="/img/logo-dark.png" alt="The Saco Scoop"><h1 style="font-size:1.3rem">Shop dashboard</h1>' +
+      '<label>Password<input type="password" name="password" autocomplete="current-password" autofocus></label>' +
+      '<p class="err">' + esc(msg || '') + '</p><button class="btn pink" style="width:100%">Sign in</button></form>';
+    document.getElementById('login').addEventListener('submit', function (e) {
+      e.preventDefault();
+      fetch('/api/admin/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: e.target.password.value }) })
+        .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error); }); })
+        .then(load).catch(function (err) { renderLogin(err.message); });
+    });
+  }
+
+  function render() {
+    var s = state.settings;
+    var newReqs = state.requests.filter(function (r) { return r.status === 'new'; }).length;
+    var scoops = state.flavors.filter(function (f) { return f.tags.indexOf('df') === -1; });
+    var inCase = scoops.filter(function (f) { return f.in_case; }).length;
+    var tabs = [['today', 'Today'], ['flavors', 'Flavors'], ['requests', 'Requests' + (newReqs ? '<span class="count">' + newReqs + '</span>' : '')], ['makers', 'Makers'], ['list', 'Mailing list'], ['stats', 'Visits']];
+    app.innerHTML =
+      '<div class="top"><div class="wrap"><img src="/img/badge.png" alt=""><h1>Saco Scoop</h1><a href="/" target="_blank">View site</a><button id="logout">Sign out</button></div></div>' +
+      '<div class="wrap"><nav class="tabs">' + tabs.map(function (t) { return '<button class="tab' + (tab === t[0] ? ' on' : '') + '" data-tab="' + t[0] + '">' + t[1] + '</button>'; }).join('') + '</nav>' +
+      '<section class="panel' + (tab === 'today' ? ' on' : '') + '">' + todayPanel(s, inCase, scoops.length) + '</section>' +
+      '<section class="panel' + (tab === 'flavors' ? ' on' : '') + '">' + flavorsPanel() + '</section>' +
+      '<section class="panel' + (tab === 'requests' ? ' on' : '') + '">' + requestsPanel() + '</section>' +
+      '<section class="panel' + (tab === 'makers' ? ' on' : '') + '">' + makersPanel(s) + '</section>' +
+      '<section class="panel' + (tab === 'list' ? ' on' : '') + '">' + listPanel() + '</section>' +
+      '<section class="panel' + (tab === 'stats' ? ' on' : '') + '">' + statsPanel() + '</section></div>';
+  }
+
+  function todayPanel(s, inCase, total) {
+    var closed = s.closed_today === '1';
+    return '<div class="card"><div class="bigtoggle' + (closed ? ' closed' : '') + '"><div><strong>' + (closed ? 'Showing CLOSED today' : 'Showing OPEN today') + '</strong><div class="muted">Flip this on snow days, sick days or private events.</div></div>' +
+      '<label class="switch" title="Open today"><input type="checkbox" id="open-toggle"' + (closed ? '' : ' checked') + '><span></span></label></div>' +
+      '<p class="muted">Right now the site says: <b>' + esc(closed ? (s.status_note || 'Closed today — see you soon!') : (s.status_note || inCase + ' flavors in the case today')) + '</b></p>' +
+      '<form id="settings-form">' +
+      '<label>Custom status line (optional)<input type="text" name="status_note" maxlength="120" value="' + esc(s.status_note) + '" placeholder="e.g. Open till 9 tonight!"></label>' +
+      '<label>Banner across the top of the site (optional)<input type="text" name="banner" maxlength="200" value="' + esc(s.banner) + '" placeholder="e.g. Stuff Your Stanley this Sunday, noon to 9:30!"></label>' +
+      '<label>Hours (big line)<input type="text" name="hours_text" maxlength="120" value="' + esc(s.hours_text) + '"></label>' +
+      '<label>Hours (small print)<textarea name="hours_detail" rows="2" maxlength="300">' + esc(s.hours_detail) + '</textarea></label>' +
+      '<button class="btn pink">Save</button></form></div>' +
+      '<div class="card"><h2>Flavor board</h2><p><b>' + inCase + '</b> of ' + total + ' ice cream flavors are showing as in the case.</p><button class="btn mint" data-tab="flavors">Update flavors</button></div>';
+  }
+
+  function flavorRow(f) {
+    var tags = f.tags ? f.tags.split(',').filter(Boolean) : [];
+    var row = '<div class="flv' + (f.in_case ? '' : ' out') + '" data-id="' + f.id + '">' +
+      '<span class="sw" style="background:' + esc(f.color) + '"></span>' +
+      '<div class="nm" data-edit="' + f.id + '"><b>' + esc(f.name) + '</b><small>' + esc([f.descr, f.sponsor ? 'Sponsor: ' + f.sponsor : '', tags.map(function (t) { return t.toUpperCase(); }).join(' · ')].filter(Boolean).join(' — ')) + ' <u>edit</u></small></div>' +
+      '<div class="arrows"><button data-move="-1" aria-label="Move up">▲</button><button data-move="1" aria-label="Move down">▼</button></div>' +
+      '<label class="switch" title="In the case"><input type="checkbox" data-incase="' + f.id + '"' + (f.in_case ? ' checked' : '') + '><span></span></label></div>';
+    if (editing === f.id) row += flavorForm(f);
+    return row;
+  }
+  function flavorForm(f) {
+    var tags = f && f.tags ? f.tags.split(',') : [];
+    var color = (f && f.color) || '#f3ead6';
+    return '<form class="edit" data-flavor-form="' + (f ? f.id : 'new') + '">' +
+      '<label>Flavor name<input type="text" name="name" maxlength="60" required value="' + esc(f ? f.name : '') + '"></label>' +
+      '<label>Short description (optional)<input type="text" name="descr" maxlength="140" value="' + esc(f ? f.descr : '') + '" placeholder="e.g. Vanilla with fudge swirl"></label>' +
+      '<label>Sponsored by (optional)<input type="text" name="sponsor" maxlength="60" value="' + esc(f ? f.sponsor : '') + '"></label>' +
+      '<div class="tagpick">' + Object.keys(TAGS).map(function (k) { return '<label><input type="checkbox" name="tag" value="' + k + '"' + (tags.indexOf(k) > -1 ? ' checked' : '') + '> ' + TAGS[k] + '</label>'; }).join('') + '</div>' +
+      '<div class="muted" style="font-weight:800;margin-bottom:4px">Scoop color</div><div class="colorpick">' + COLORS.map(function (c) { return '<button type="button" data-color="' + c + '" style="background:' + c + '"' + (c === color ? ' class="on"' : '') + ' aria-label="' + c + '"></button>'; }).join('') + '</div>' +
+      '<input type="hidden" name="color" value="' + esc(color) + '">' +
+      '<div class="row"><button class="btn pink">' + (f ? 'Save' : 'Add flavor') + '</button>' +
+      (f ? '<button type="button" class="btn" data-cancel>Cancel</button><button type="button" class="btn danger" data-del-flavor="' + f.id + '" style="margin-left:auto">Delete flavor</button>' : '') + '</div></form>';
+  }
+  function flavorsPanel() {
+    var scoops = state.flavors.filter(function (f) { return f.tags.indexOf('df') === -1; });
+    var sorbets = state.flavors.filter(function (f) { return f.tags.indexOf('df') > -1; });
+    return '<div class="card"><h2>Flavor board</h2><p class="muted">Flip the switch to show a flavor as in the case or "back soon." Tap a name to edit it. Arrows change the order on the site. Changes go live right away.</p>' +
+      '<div class="row" style="margin-bottom:8px"><button class="btn sm" data-bulk="1">All in</button><button class="btn sm" data-bulk="0">All out</button></div>' +
+      '<div class="grp">Ice cream</div>' + scoops.map(flavorRow).join('') +
+      '<div class="grp">Dairy free &amp; vegan sorbets</div>' + sorbets.map(flavorRow).join('') + '</div>' +
+      '<div class="card"><h2>Add a new flavor</h2>' + flavorForm(null) + '</div>';
+  }
+
+  function requestsPanel() {
+    var list = state.requests.filter(function (r) { return reqFilter === 'all' || r.type === reqFilter; });
+    var labels = { date: 'Party date', time: 'Time', kids: 'Kids', birthday: 'Birthday kid', business: 'Business', sells: 'Sells', link: 'Link', dates: 'Dates wanted', flavor: 'Flavor', notes: 'Notes' };
+    return '<div class="row" style="margin-bottom:12px">' + ['all', 'party', 'vendor', 'sponsor'].map(function (t) {
+        return '<button class="btn sm' + (reqFilter === t ? ' mint' : '') + '" data-rf="' + t + '">' + (t === 'all' ? 'All' : TYPES[t]) + '</button>'; }).join('') + '</div>' +
+      (list.length ? list.map(function (r) {
+        var d = r.details || {};
+        var phoneDigits = (r.phone || '').replace(/[^\d+]/g, '');
+        return '<div class="card req ' + esc(r.status) + '"><div class="row"><span class="badge">' + esc(TYPES[r.type] || r.type) + '</span><span class="muted">' + esc(new Date(r.created_at.replace(' ', 'T') + 'Z').toLocaleString()) + '</span></div>' +
+          '<h3>' + esc(r.name) + '</h3><dl>' +
+          (r.phone ? '<dt>Phone</dt><dd>' + esc(r.phone) + '</dd>' : '') + (r.email ? '<dt>Email</dt><dd>' + esc(r.email) + '</dd>' : '') +
+          Object.keys(d).map(function (k) { return '<dt>' + esc(labels[k] || k) + '</dt><dd>' + esc(d[k]) + '</dd>'; }).join('') + '</dl>' +
+          '<div class="row">' + (phoneDigits ? '<a class="btn sm mint" href="sms:' + esc(phoneDigits) + '">Text</a><a class="btn sm" href="tel:' + esc(phoneDigits) + '">Call</a>' : '') +
+          (r.email ? '<a class="btn sm" href="mailto:' + esc(r.email) + '">Email</a>' : '') +
+          '<select data-status="' + r.id + '" style="width:auto;padding:5px 10px">' + ['new', 'contacted', 'booked', 'done'].map(function (st) { return '<option' + (r.status === st ? ' selected' : '') + '>' + st + '</option>'; }).join('') + '</select>' +
+          '<button class="btn sm danger" data-del-req="' + r.id + '" style="margin-left:auto">Delete</button></div></div>';
+      }).join('') : '<div class="card muted">Nothing here yet. Party requests, makers market applications and sponsor inquiries from the site show up here.</div>');
+  }
+
+  function makersPanel(s) {
+    return '<div class="card"><h2>Local makers market</h2><p class="muted">These show on the site in the Makers Market section. Applications from new sellers land in Requests.</p>' +
+      '<form id="market-form"><label>"Next up" note (optional)<input type="text" name="market_note" maxlength="200" value="' + esc(s.market_note) + '" placeholder="e.g. Holiday makers pop-up, Sat Dec 13, 11–3"></label><button class="btn sm pink">Save note</button></form></div>' +
+      '<div class="card">' + (state.makers.length ? state.makers.map(function (m) {
+        return '<form class="edit" data-maker="' + m.id + '"><label>Name<input type="text" name="name" maxlength="60" value="' + esc(m.name) + '"></label>' +
+          '<label>What they sell<input type="text" name="sells" maxlength="120" value="' + esc(m.sells) + '"></label>' +
+          '<label>Link (Instagram, Etsy, website)<input type="text" name="link" maxlength="200" value="' + esc(m.link) + '"></label>' +
+          '<div class="row"><button class="btn sm pink">Save</button><button type="button" class="btn sm danger" data-del-maker="' + m.id + '" style="margin-left:auto">Remove</button></div></form>';
+      }).join('') : '<p class="muted">No makers listed yet. The site shows a "Your table here?" card until you add one.</p>') + '</div>' +
+      '<div class="card"><h2>Add a maker</h2><form id="maker-new"><label>Name<input type="text" name="name" maxlength="60" required></label><label>What they sell<input type="text" name="sells" maxlength="120"></label><label>Link (optional)<input type="text" name="link" maxlength="200"></label><button class="btn pink">Add maker</button></form></div>';
+  }
+
+  function listPanel() {
+    return '<div class="card"><h2>Mailing list</h2><p class="muted">' + state.subscribers.length + ' signed up. Download the list to use in Mailchimp, Gmail or anything else.</p>' +
+      '<a class="btn mint" href="/api/admin/subscribers.csv">Download list (CSV)</a><div style="margin-top:12px">' +
+      state.subscribers.map(function (s) { return '<div class="sub"><span>' + esc(s.email) + '</span><button class="btn sm danger" data-del-sub="' + s.id + '">Remove</button></div>'; }).join('') + '</div></div>';
+  }
+
+  function statsPanel() {
+    var st = state.stats || {};
+    var max = Math.max.apply(null, [1].concat(state.daily.map(function (d) { return d.count; })));
+    var boxes = [['view', 'Site visits'], ['tap_call', 'Call taps'], ['tap_directions', 'Directions taps'], ['tap_facebook', 'Facebook taps'], ['req_party', 'Party requests'], ['req_vendor', 'Maker applications']];
+    return '<div class="card"><h2>Last 30 days</h2><div class="stats">' + boxes.map(function (b) { return '<div class="stat"><b>' + (st[b[0]] || 0) + '</b>' + b[1] + '</div>'; }).join('') + '</div>' +
+      '<div class="bars" title="Visits per day">' + state.daily.map(function (d) { return '<i style="height:' + Math.round(d.count / max * 100) + '%" title="' + esc(d.day) + ': ' + d.count + '"></i>'; }).join('') + '</div><p class="muted">Visits per day</p></div>';
+  }
+
+  // Events
+  app.addEventListener('click', function (e) {
+    var t = e.target;
+    var tb = t.closest('[data-tab]');
+    if (tb) { tab = tb.getAttribute('data-tab'); history.replaceState(null, '', '#' + tab); editing = null; render(); window.scrollTo(0, 0); return; }
+    if (t.id === 'logout') { api('POST', '/api/admin/logout').then(function () { state = null; renderLogin(); }); return; }
+    var ed = t.closest('[data-edit]');
+    if (ed) { var id = Number(ed.getAttribute('data-edit')); editing = editing === id ? null : id; render(); return; }
+    if (t.hasAttribute('data-cancel')) { editing = null; render(); return; }
+    if (t.hasAttribute('data-color')) {
+      var form = t.closest('form');
+      form.querySelectorAll('[data-color]').forEach(function (b) { b.classList.toggle('on', b === t); });
+      form.elements['color'].value = t.getAttribute('data-color'); return;
+    }
+    if (t.hasAttribute('data-move')) {
+      var row = t.closest('.flv'); var fid = Number(row.getAttribute('data-id'));
+      var isDf = function (f) { return f.tags.indexOf('df') > -1; };
+      var me = state.flavors.find(function (f) { return f.id === fid; });
+      var group = state.flavors.filter(function (f) { return isDf(f) === isDf(me); });
+      var i = group.indexOf(me), j = i + Number(t.getAttribute('data-move'));
+      if (j < 0 || j >= group.length) return;
+      group.splice(i, 1); group.splice(j, 0, me);
+      var others = state.flavors.filter(function (f) { return isDf(f) !== isDf(me); });
+      state.flavors = isDf(me) ? others.concat(group) : group.concat(others);
+      render();
+      api('POST', '/api/admin/flavors/order', { ids: state.flavors.map(function (f) { return f.id; }) }).then(function () { toast('Order saved'); });
+      return;
+    }
+    if (t.hasAttribute('data-bulk')) {
+      var v = t.getAttribute('data-bulk') === '1';
+      if (!confirm(v ? 'Show every ice cream flavor as in the case?' : 'Mark every ice cream flavor as back soon?')) return;
+      api('POST', '/api/admin/flavors/bulk', { in_case: v }).then(load).then(function () { toast('Updated'); });
+      return;
+    }
+    if (t.hasAttribute('data-del-flavor')) { if (confirm('Delete this flavor for good? (To hide it for now, just flip it off.)')) api('DELETE', '/api/admin/flavors/' + t.getAttribute('data-del-flavor')).then(function () { editing = null; return load(); }).then(function () { toast('Deleted'); }); return; }
+    if (t.hasAttribute('data-rf')) { reqFilter = t.getAttribute('data-rf'); render(); return; }
+    if (t.hasAttribute('data-del-req')) { if (confirm('Delete this request?')) api('DELETE', '/api/admin/requests/' + t.getAttribute('data-del-req')).then(load).then(function () { toast('Deleted'); }); return; }
+    if (t.hasAttribute('data-del-maker')) { if (confirm('Remove this maker from the site?')) api('DELETE', '/api/admin/makers/' + t.getAttribute('data-del-maker')).then(load).then(function () { toast('Removed'); }); return; }
+    if (t.hasAttribute('data-del-sub')) { if (confirm('Remove this email?')) api('DELETE', '/api/admin/subscribers/' + t.getAttribute('data-del-sub')).then(load); return; }
+  });
+
+  app.addEventListener('change', function (e) {
+    var t = e.target;
+    if (t.id === 'open-toggle') {
+      api('POST', '/api/admin/settings', { closed_today: t.checked ? '0' : '1' }).then(load).then(function () { toast(t.checked ? 'Showing open' : 'Showing closed'); });
+    } else if (t.hasAttribute('data-incase')) {
+      var id = Number(t.getAttribute('data-incase'));
+      api('PATCH', '/api/admin/flavors/' + id, { in_case: t.checked }).then(function () {
+        var f = state.flavors.find(function (x) { return x.id === id; }); f.in_case = t.checked ? 1 : 0;
+        render(); toast(t.checked ? 'In the case' : 'Back soon');
+      });
+    } else if (t.hasAttribute('data-status')) {
+      api('PATCH', '/api/admin/requests/' + t.getAttribute('data-status'), { status: t.value }).then(load).then(function () { toast('Saved'); });
+    }
+  });
+
+  app.addEventListener('submit', function (e) {
+    var f = e.target; e.preventDefault();
+    if (f.id === 'settings-form' || f.id === 'market-form') {
+      var data = {}; new FormData(f).forEach(function (v, k) { data[k] = v; });
+      api('POST', '/api/admin/settings', data).then(load).then(function () { toast('Saved'); });
+    } else if (f.hasAttribute('data-flavor-form')) {
+      var id = f.getAttribute('data-flavor-form');
+      var body = { name: f.elements['name'].value, descr: f.elements['descr'].value, sponsor: f.elements['sponsor'].value, color: f.elements['color'].value,
+        tags: Array.prototype.map.call(f.querySelectorAll('input[name=tag]:checked'), function (c) { return c.value; }) };
+      var req = id === 'new' ? api('POST', '/api/admin/flavors', body) : api('PATCH', '/api/admin/flavors/' + id, body);
+      req.then(function () { editing = null; return load(); }).then(function () { toast(id === 'new' ? 'Flavor added' : 'Saved'); }).catch(function (err) { toast(err.message); });
+    } else if (f.hasAttribute('data-maker')) {
+      api('PATCH', '/api/admin/makers/' + f.getAttribute('data-maker'), { name: f.elements['name'].value, sells: f.elements['sells'].value, link: f.elements['link'].value }).then(load).then(function () { toast('Saved'); });
+    } else if (f.id === 'maker-new') {
+      api('POST', '/api/admin/makers', { name: f.elements['name'].value, sells: f.elements['sells'].value, link: f.elements['link'].value }).then(load).then(function () { toast('Maker added'); }).catch(function (err) { toast(err.message); });
+    }
+  });
+
+  fetch('/api/admin/me').then(function (r) { return r.json(); }).then(function (j) { j.authed ? load() : renderLogin(); });
+})();
+</script>
+</body>
+</html>

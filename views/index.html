@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Saco Scoop | Ice Cream Shop on Main Street, Saco, Maine</title>
+  <meta name="description" content="35+ flavors of Shaker Pond ice cream, the Saco Taco, flights, boba lemonade, penny candy and a local makers market, scooped at 209 Main St in downtown Saco, Maine. Birthday parties too.">
+  <link rel="canonical" href="{{SITE_URL}}/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="The Saco Scoop">
+  <meta property="og:title" content="The Saco Scoop | Where ice cream and community meet">
+  <meta property="og:description" content="35+ flavors of Shaker Pond ice cream on Saco's Main Street. See what's in the case today.">
+  <meta property="og:image" content="{{SITE_URL}}/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f6f3c8">
+  <link rel="icon" type="image/png" href="/img/badge.png">
+  <link rel="apple-touch-icon" href="/img/badge.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/site.css?v=2">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "IceCreamShop",
+    "name": "The Saco Scoop",
+    "image": "{{SITE_URL}}/img/og.jpg",
+    "logo": "{{SITE_URL}}/img/logo-dark.png",
+    "url": "{{SITE_URL}}/",
+    "telephone": "+1-207-370-9311",
+    "email": "thesacoscoop@gmail.com",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "209 Main Street",
+      "addressLocality": "Saco",
+      "addressRegion": "ME",
+      "postalCode": "04072",
+      "addressCountry": "US"
+    },
+    "servesCuisine": ["Ice cream", "Desserts"],
+    "sameAs": ["https://www.facebook.com/thesacoscoop/"],
+    "description": "Community ice cream shop in the historic Atkinson building on Saco's Main Street, scooping 35+ flavors of Shaker Pond ice cream."
+  }
+  </script>
+</head>
+<body>
+{{BANNER}}
+<div class="awning" aria-hidden="true"></div>
+
+<header class="site-header" id="top">
+  <div class="wrap header-row">
+    <a class="brand" href="#top" aria-label="The Saco Scoop home">
+      <img src="/img/logo-dark.png" alt="The Saco Scoop" width="520" height="407">
+    </a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#flavors">Flavors</a>
+      <a href="#menu">Menu</a>
+      <a href="#makers">Makers Market</a>
+      <a href="#parties">Parties</a>
+      <a href="#story">Our Story</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <a class="btn btn-call" href="tel:+12073709311" data-tap="call">Call</a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="status-pill {{STATUS_CLASS}}"><span class="dot" aria-hidden="true"></span>{{STATUS_TEXT}}</p>
+        <h1>Where ice cream <span class="and">&amp;</span> community meet.</h1>
+        <p class="lede">35+ flavors of Shaker Pond ice cream, scooped in the old Atkinson's Furniture building on Saco's Main Street. Pull up a chair, say hi to Melissa, and stay a while.</p>
+        <div class="hero-actions">
+          <a class="btn btn-pink" href="#flavors">See today's flavors</a>
+          <a class="btn btn-ghost" href="#parties">Plan a party</a>
+        </div>
+        <p class="hero-addr"><a href="https://maps.google.com/?q=The+Saco+Scoop+209+Main+St+Saco+ME+04072" target="_blank" rel="noopener" data-tap="directions">209 Main St, Saco</a> · <a href="tel:+12073709311" data-tap="call">(207) 370-9311</a></p>
+      </div>
+      <div class="hero-photos" aria-label="Ice cream from The Saco Scoop">
+        <figure class="snap snap-a"><img src="/img/saco-taco.jpg" alt="The Saco Taco: a waffle cone taco with three scoops, hot fudge, whipped cream and cherries" width="960" height="720"><figcaption>the Saco Taco</figcaption></figure>
+        <figure class="snap snap-b"><img src="/img/peeps-cone.jpg" alt="Waffle cone piled with colorful scoops and Peeps" width="662" height="960"><figcaption>seasonal cones</figcaption></figure>
+        <figure class="snap snap-c"><img src="/img/waffle-sundae.jpg" alt="Waffle sundae with cookie dough and strawberry ice cream, whipped cream and a cherry" width="960" height="960"><figcaption>sundaes, obviously</figcaption></figure>
+        <div class="bubble" aria-hidden="true"><strong>{{FLAVOR_COUNT}}</strong><span>flavors in<br>the case today</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FLAVOR BOARD -->
+  <section class="flavors" id="flavors">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">The flavor board</p>
+        <h2>What's in the case today</h2>
+        <p>Every scoop is <strong>Shaker Pond Ice Cream</strong>, homemade in Alfred, Maine since 2008. Flavors rotate. This board is updated by the shop, so what you see is what's scooping.</p>
+      </div>
+
+      <div class="filters" role="group" aria-label="Filter flavors">
+        <button class="chip is-on" data-filter="all">All</button>
+        <button class="chip" data-filter="gf">Gluten free</button>
+        <button class="chip" data-filter="nonuts">No nuts</button>
+        <button class="chip" data-filter="sponsored">Local sponsors</button>
+      </div>
+
+      <ul class="case collapsed" id="case">
+{{FLAVOR_TUBS}}
+      </ul>
+      <p class="case-empty" hidden>No flavors match that filter right now. Ask at the counter!</p>
+      <button class="btn btn-ghost show-all" type="button" id="show-all">See all {{FLAVOR_COUNT}} flavors</button>
+
+      <div class="sorbets">
+        <h3>Dairy free &amp; vegan sorbets</h3>
+        <p class="small">Usually pre-packed 8 oz cups, sometimes scoopable. Ask what's on hand.</p>
+        <ul class="case case-mini">
+{{SORBET_TUBS}}
+        </ul>
+      </div>
+
+      <div class="sizes" aria-label="Scoop sizes">
+        <div class="size"><span class="stack" style="--n:2" aria-hidden="true"><i></i><i></i></span><strong>Kiddie</strong><span>2 scoops</span></div>
+        <div class="size"><span class="stack" style="--n:3" aria-hidden="true"><i></i><i></i><i></i></span><strong>Small</strong><span>3 scoops</span></div>
+        <div class="size"><span class="stack" style="--n:4" aria-hidden="true"><i></i><i></i><i></i><i></i></span><strong>Medium</strong><span>4 scoops</span></div>
+        <div class="size"><span class="stack" style="--n:5" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><strong>Large</strong><span>5 scoops</span></div>
+        <div class="size size-pints"><span class="pint" aria-hidden="true"></span><strong>Pints &amp; quarts</strong><span>to take home</span></div>
+      </div>
+
+      <details class="sponsor-box">
+        <summary><span>See a business name on a flavor?</span> Local businesses sponsor flavors on our board. <u>Put yours up there →</u></summary>
+        <form class="form" data-type="sponsor" novalidate>
+          <div class="grid2">
+            <label>Business name<input name="business" required maxlength="80"></label>
+            <label>Your name<input name="name" required maxlength="80" autocomplete="name"></label>
+            <label>Phone<input name="phone" type="tel" maxlength="30" autocomplete="tel"></label>
+            <label>Email<input name="email" type="email" maxlength="120" autocomplete="email"></label>
+          </div>
+          <label>Flavor you'd love to sponsor (optional)<input name="flavor" maxlength="120"></label>
+          <label>Anything else?<textarea name="notes" rows="2" maxlength="1000"></textarea></label>
+          <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="btn btn-mint" type="submit">Ask about sponsoring</button>
+          <p class="form-msg" role="status"></p>
+        </form>
+      </details>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section class="menu" id="menu">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Off the menu board</p>
+        <h2>More than a cone</h2>
+      </div>
+
+      <article class="feature">
+        <img src="/img/saco-taco.jpg" alt="The Saco Taco on a plate" loading="lazy" width="960" height="720">
+        <div class="feature-copy">
+          <p class="hand">house favorite</p>
+          <h3>The Saco Taco</h3>
+          <p>A waffle cone folded into a taco and loaded with 3 scoops, hot fudge or caramel, whipped cream, jimmies or sprinkles and a cherry on top. Extra toppings welcome.</p>
+        </div>
+      </article>
+
+      <div class="board">
+        <article class="item item-photo">
+          <img src="/img/flight.jpg" alt="Ice cream flight of six small scoops on a pink paddle" loading="lazy" width="1316" height="640">
+          <div><h3>Ice Cream Flight</h3><p>Six Shaker Pond flavors on one paddle. Can't decide? Don't.</p></div>
+        </article>
+        <article class="item item-photo">
+          <img src="/img/cookie-sandwich.jpg" alt="Mint chocolate chip ice cream sandwiched between two chocolate chip cookies" loading="lazy" width="960" height="729">
+          <div><h3>Custom Ice Cream Sandwich</h3><p>Any of our 35+ flavors between two cookies, rolled in sprinkles if you want.</p></div>
+        </article>
+        <article class="item item-photo">
+          <img src="/img/family-pack.jpg" alt="Family Pack with two pints, hot fudge, toppings and waffle cone chips" loading="lazy" width="613" height="800">
+          <div><h3>Family Pack</h3><p>Two pints, two toppings, house-made hot fudge and house-made waffle cone chips. Movie night, handled.</p></div>
+        </article>
+        <article class="item">
+          <h3>Sundaes</h3>
+          <p>Shaker Pond ice cream with homemade hot fudge, whipped cream, nuts and a cherry.</p>
+        </article>
+        <article class="item item-photo">
+          <img src="/img/frappe-caramel.jpg" alt="Frappe topped with whipped cream and caramel" loading="lazy" width="1600" height="1600">
+          <div><h3>Frappes</h3><p>Thick, cold and seasonal specials like PB Cup, Cinnamon Roll and Lucky Leprechaun.</p></div>
+        </article>
+        <article class="item item-photo">
+          <img src="/img/boba-lemonade.jpg" alt="Homemade lemonade with bursting boba" loading="lazy" width="1148" height="1520">
+          <div><h3>Bursting Boba Lemonade</h3><p>Homemade lemonade with popping boba. Flavors rotate.</p></div>
+        </article>
+        <article class="item item-photo item-dog">
+          <img src="/img/doggie-dish.jpg" alt="A small dog looking at a doggie dish of vanilla ice cream with a dog biscuit" loading="lazy" width="720" height="735">
+          <div><h3>Doggie Dish</h3><p>Dogs are welcome here, and they get their own treat.</p></div>
+        </article>
+        <article class="item">
+          <h3>Toppings &amp; jimmies</h3>
+          <p>Chocolate jimmies, rainbow &amp; seasonal sprinkles, M&amp;Ms, Sour Patch Kids, gummy bears, walnuts, peanut butter cups.</p>
+        </article>
+      </div>
+
+      <div class="sweets">
+        <div class="sweets-copy">
+          <p class="hand">and the candy counter</p>
+          <h3>Penny candy, Needhams &amp; cotton candy</h3>
+          <p>When the Way Way Store closed, its historic candy counter found a new home here. Grab a bag of penny candy, Maine Needhams made right in Saco by the Maine Needham Company (original, espresso, blueberry or maple), fresh cotton candy, and moose, lobster and dino lollipops from Strawberry Hill.</p>
+        </div>
+        <div class="sweets-photos">
+          <img src="/img/candy-jars.jpg" alt="Glass candy jars of marshmallows and toppings on the counter" loading="lazy" width="1600" height="1045">
+          <img src="/img/cotton-candy.jpg" alt="Bag of blue cotton candy" loading="lazy" width="1600" height="1506">
+          <img src="/img/lollipop.jpg" alt="Green lollipop shaped like a dinosaur" loading="lazy" width="1200" height="1600">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAKERS MARKET -->
+  <section class="makers" id="makers">
+    <div class="wrap makers-grid">
+      <div class="makers-copy">
+        <p class="kicker">Local makers market</p>
+        <h2>Made in Maine, sold on Main Street.</h2>
+        <p>The Scoop isn't only ice cream. We open up our space to local makers, crafters and small sellers, like a little craft market inside the shop. Along with Maine-made gifts and Saco Main Street &amp; Thornton Academy apparel, you'll find our neighbors' work right next to the dipping case.</p>
+        {{MARKET_NOTE}}
+        <ul class="maker-list">
+{{MAKERS}}
+        </ul>
+      </div>
+      <div class="apply card">
+        <h3>Want a spot to sell?</h3>
+        <p class="small">Tell us what you make and Melissa will get back to you.</p>
+        <form class="form" data-type="vendor" novalidate>
+          <label>Your name<input name="name" required maxlength="80" autocomplete="name"></label>
+          <label>Shop or brand name (optional)<input name="business" maxlength="80"></label>
+          <label>What do you make or sell?<input name="sells" required maxlength="200" placeholder="Candles, knits, jewelry, baked goods…"></label>
+          <div class="grid2">
+            <label>Phone<input name="phone" type="tel" maxlength="30" autocomplete="tel"></label>
+            <label>Email<input name="email" type="email" maxlength="120" autocomplete="email"></label>
+          </div>
+          <label>Instagram, Etsy or website (optional)<input name="link" maxlength="200"></label>
+          <label>Dates or days you're hoping for (optional)<input name="dates" maxlength="200"></label>
+          <label>Anything else?<textarea name="notes" rows="2" maxlength="1000"></textarea></label>
+          <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="btn btn-pink" type="submit">Send my application</button>
+          <p class="form-msg" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARTIES -->
+  <section class="parties" id="parties">
+    <div class="wrap parties-grid">
+      <div class="party-card">
+        <p class="hand">birthday parties</p>
+        <h2>Build-your-own-sundae parties</h2>
+        <p class="price"><span>$275</span> The Birthday Party</p>
+        <ul class="checks">
+          <li>The party space at the Scoop</li>
+          <li>Every kid builds their own sundae: a scoop each, plus our flavors and toppings</li>
+          <li>A juice box for each kid</li>
+          <li>All the plates, cups, spoons and napkins</li>
+          <li>We set up and we clean up</li>
+        </ul>
+        <img class="party-photo" src="/img/sprinkle-jar.jpg" alt="Glass jar full of rainbow sprinkles" loading="lazy" width="929" height="1600">
+      </div>
+      <div class="card">
+        <h3>Ask about a date</h3>
+        <p class="small">Send this and we'll text or email you to lock it in. Nothing's booked until we confirm.</p>
+        <form class="form" data-type="party" novalidate>
+          <div class="grid2">
+            <label>Your name<input name="name" required maxlength="80" autocomplete="name"></label>
+            <label>Phone<input name="phone" type="tel" maxlength="30" autocomplete="tel"></label>
+          </div>
+          <label>Email<input name="email" type="email" maxlength="120" autocomplete="email"></label>
+          <div class="grid2">
+            <label>Party date<input name="date" type="date" required></label>
+            <label>Time you're thinking<input name="time" maxlength="40" placeholder="Saturday afternoon"></label>
+          </div>
+          <div class="grid2">
+            <label>About how many kids?<input name="kids" type="number" min="1" max="200" inputmode="numeric"></label>
+            <label>Birthday kid &amp; age (optional)<input name="birthday" maxlength="80" placeholder="Ava, turning 7"></label>
+          </div>
+          <label>Allergies or anything we should know?<textarea name="notes" rows="2" maxlength="1000"></textarea></label>
+          <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="btn btn-pink" type="submit">Request this date</button>
+          <p class="form-msg" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- RECORD -->
+  <section class="record">
+    <div class="ruler" aria-hidden="true"></div>
+    <div class="wrap record-grid">
+      <div class="record-copy">
+        <p class="kicker kicker-light">Record holders</p>
+        <h2><span class="big">120 ft 3 in</span> Maine's longest banana split.</h2>
+        <p>On June 20, 2021, Saco lined up along Main Street and we built a banana split longer than anything Maine had seen. Ice cream and community, in one very long dish.</p>
+      </div>
+      <div class="record-photos">
+        <img src="/img/split-line.jpg" alt="The record banana split stretching down a long table outside" loading="lazy" width="1600" height="1069">
+        <img src="/img/split-crowd.jpg" alt="Crowd digging into the record-setting banana split" loading="lazy" width="1600" height="1069">
+        <img src="/img/split-aerial.jpg" alt="Aerial view of people building the giant banana split" loading="lazy" width="1600" height="1066">
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section class="story" id="story">
+    <div class="wrap story-grid">
+      <div class="story-photo">
+        <img src="/img/inside-window.jpg" alt="Inside The Saco Scoop: bistro chairs, a hand-carved wooden statue and the logo on the front window" loading="lazy" width="1067" height="1600">
+      </div>
+      <div>
+        <p class="kicker">Our story</p>
+        <h2>An old Main Street building with a scoop shop inside.</h2>
+        <p>The Scoop opened in 2018 as a project of Saco Main Street, the nonprofit that works to keep our downtown alive. It took off. Melissa Colley came on as manager in 2019, and she knew regulars by their favorite flavor. Now she owns the place. The plan hasn't changed: good ice cream, and a spot where everybody's story gets heard.</p>
+        <ol class="timeline">
+          <li><b>1837</b><span>Built as the Saco House, a hotel and stagecoach stop. It's one of the few early Greek Revival hotels still standing in Maine.</span></li>
+          <li><b>1912</b><span>A fire guts the inside. Every guest gets out, the horses in the back stable are saved, and the brick walls and Ionic pilasters survive.</span></li>
+          <li><b>75+ yrs</b><span>Atkinson's Furniture calls it home and keeps the old facade intact.</span></li>
+          <li><b>2018</b><span>The Saco Scoop opens its doors at 209 Main Street.</span></li>
+          <li><b>2021</b><span>We build Maine's longest banana split.</span></li>
+          <li><b>Today</b><span>Melissa's shop: ice cream, penny candy from the Way Way counter, local makers, and lots of catching up.</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- FACEBOOK + MAILING LIST -->
+  <section class="social" id="news">
+    <div class="wrap social-grid">
+      <div>
+        <p class="kicker">The latest scoop</p>
+        <h2>New flavors, events &amp; local news</h2>
+        <p>We post new flavors, specials and what's going on around Saco on Facebook first.</p>
+        <a class="btn btn-ghost" href="https://www.facebook.com/thesacoscoop/" target="_blank" rel="noopener" data-tap="facebook">Follow us on Facebook</a>
+        <form class="signup card" id="signup" novalidate>
+          <h3>Join the mailing list</h3>
+          <p class="small">Flavor drops and events, a few times a season. No spam.</p>
+          <div class="signup-row">
+            <label class="sr-only" for="signup-email">Email</label>
+            <input id="signup-email" name="email" type="email" placeholder="you@email.com" required maxlength="120" autocomplete="email">
+            <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <button class="btn btn-mint" type="submit">Sign up</button>
+          </div>
+          <p class="form-msg" role="status"></p>
+        </form>
+      </div>
+      <div class="fb-frame" id="fb-feed" data-src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Fthesacoscoop%2F&tabs=timeline&width=500&height=620&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=false">
+        <a class="fb-fallback" href="https://www.facebook.com/thesacoscoop/" target="_blank" rel="noopener">See our latest posts on Facebook →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISIT -->
+  <section class="visit" id="visit">
+    <div class="wrap visit-grid">
+      <div class="visit-info card">
+        <p class="kicker">Come see us</p>
+        <h2>209 Main Street, Saco</h2>
+        <p class="hours"><strong>{{HOURS_TEXT}}</strong><br><span>{{HOURS_DETAIL}}</span></p>
+        <ul class="visit-list">
+          <li><span>Call</span><a href="tel:+12073709311" data-tap="call">(207) 370-9311</a></li>
+          <li><span>Email</span><a href="mailto:thesacoscoop@gmail.com" data-tap="email">thesacoscoop@gmail.com</a></li>
+          <li><span>Find us</span><a href="https://maps.google.com/?q=The+Saco+Scoop+209+Main+St+Saco+ME+04072" target="_blank" rel="noopener" data-tap="directions">In the historic Atkinson building, downtown</a></li>
+          <li><span>Good to know</span>Dogs welcome · gluten-free &amp; dairy-free options</li>
+        </ul>
+        <a class="btn btn-pink" href="https://maps.google.com/?q=The+Saco+Scoop+209+Main+St+Saco+ME+04072" target="_blank" rel="noopener" data-tap="directions">Get directions</a>
+      </div>
+      <div class="map" id="map" data-src="https://www.google.com/maps?q=The+Saco+Scoop,+209+Main+St,+Saco,+ME+04072&output=embed">
+        <img src="/img/orange-cone.jpg" alt="Orange sherbet cone held up in the shop" loading="lazy" width="1067" height="1600">
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <div>
+      <img src="/img/logo-mint.png" alt="The Saco Scoop" class="footer-logo" width="520" height="407" loading="lazy">
+      <p class="quote">“Money doesn't buy happiness… but it buys ice cream, which is pretty much the same thing.”</p>
+    </div>
+    <div class="footer-links">
+      <a href="#flavors">Flavors</a><a href="#menu">Menu</a><a href="#makers">Makers Market</a><a href="#parties">Parties</a><a href="#story">Our Story</a><a href="https://www.facebook.com/thesacoscoop/" target="_blank" rel="noopener">Facebook</a>
+    </div>
+  </div>
+  <div class="wrap footer-base">
+    <span>© {{YEAR}} The Saco Scoop · 209 Main St, Saco, ME 04072 · #thesacoscoop</span>
+    <a class="credit" href="https://getrealeasysites.com" target="_blank" rel="noopener">Website by Real Easy Sites</a>
+  </div>
+</footer>
+
+<a class="mobile-call" href="tel:+12073709311" data-tap="call">Call the Scoop</a>
+
+<script src="/js/site.js?v=2" defer></script>
+</body>
+</html>
